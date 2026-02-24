@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meter</title>
+    <script type="text/javascript">
+        function start(){
+            console.log("start() ran");
+            number = document.getElementById("number");
+            meter = document.getElementById("meter");
+
+        }
+        function change(){
+            number.addEventListener("change")
+            var num = number.value;
+            var met = meter.value;
+            if (number != meter){
+                num = met;
+            }
+            else if(meter != number){
+                met = num;
+            }
+        }
+        window.addEventListener("load", start, false);
+
+    </script>
+</head>
+<body>
+    <label>number
+        <input type="number" id="number">
+    </label>
+    <label>meter
+        <input type="range" valuemin="1" valuemin="100" id="meter" value="50">
+    </label>
+</body>
+</html>

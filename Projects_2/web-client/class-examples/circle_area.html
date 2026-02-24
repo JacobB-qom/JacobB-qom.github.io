@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Area Calculator</title>
+  <script type="text/javascript">
+    function start() {
+      console.log("start() ran");
+      // get references to HTML controls
+      radiusTextField = document.getElementById("radius");
+      areaOutput = document.getElementById("result");
+      calculateButton = document.getElementById("button");
+      //register event handler with calculate button
+      calculateButton.addEventListener("click", calculate)
+    }
+    // event handler for calculate button
+    function calculate(){
+      // get the radius from the text field
+      var radius = radiusTextField.value;
+      console.log("radius = " + radius);
+      // calculate area
+      var area = radius * radius * Math.PI;
+      // output result
+      areaOutput.innerHTML = "Area = " + area;
+    }
+    // after webpage finishes loading, run start()
+    window.addEventListener("load", start, false);
+  </script>
+</head>
+<body>
+  <h1>Circle Area Calculator</h1>
+<p>
+  <label>Radius: <input type="text" id="radius" value="0.0"></label>
+</p>
+<p><input type="button" id="button" value="Calculate"></p>
+<h2 id="result">Area:</h2>
+</body>
+</html>

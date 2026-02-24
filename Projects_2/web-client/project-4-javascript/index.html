@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+ 
+<head>
+    <title>Change Font Color</title>
+    <style>
+        button {
+            margin-top: 0.5rem;
+            padding: 10px 10px 10px 10px;
+            background: crimson;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            transition: all linear 0.5s;
+            cursor: pointer;
+        }
+ 
+        button:hover {
+            transform: translate(0px, -5px);
+        }
+    </style>
+</head>
+ 
+<body>
+    <div id="gfg">
+        <h1>
+            The Text Changes to Random Colors When You Click The Button!!
+        </h1>
+    </div>
+    <button id="button">
+        Change Color
+    </button>
+    
+    <script>
+            function getRandomElement(array) {
+            const randomIndex = Math.floor(Math.random() * array.length);
+            const randomElement = array[randomIndex];
+            return randomElement;
+        }
+        const array = ["red", "green", "yellow", "orange", "purple"];
+        const randomElement = getRandomElement(array);
+        var button = document.getElementById("button");
+        button.addEventListener("click", function changeColor() {
+            var gfg = document.getElementById("gfg");
+            gfg.style.color = randomElement;
+        });
+
+    </script>
+</body>
+ 
+</html>

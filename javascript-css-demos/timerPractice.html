@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>timer practice</title>
+  <script type="text/javascript">
+    var timer = null;
+    function start(){
+      console.log("start()");
+      timer = window.setInterval(tick, 1000);
+    }
+    function tick(){
+      console.log("tick()");
+      let red = parseInt(Math.random() * 256);
+      let green = parseInt(Math.random() * 256);
+      let blue = parseInt(Math.random() * 256);
+
+      document.body.style.backgroundColor = ("rgb(" + red + ", " + green + ", " + blue + ")");
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+
+</body>
+</html>

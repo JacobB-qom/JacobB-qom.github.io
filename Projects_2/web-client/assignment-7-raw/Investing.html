@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investing</title>
+    <script type="text/javascript">
+        function start(){
+            console.log("start()");
+            initialInvestment = document.getElementById("initMoney");
+            annualInterestRate = document.getElementById("air");
+            years = document.getElementById("numYears");
+            calculateButton = document.getElementById("Submit");
+            calculatedResult = document.getElementById("result");
+            calculateButton.addEventListener("click", calculate);
+        }
+
+        function calculate(){
+            console.log("calculate() ran");
+            var mir = (annualInterestRate.value/12)/100;
+            var result =initialInvestment.value * Math.pow((1 + mir), 12 * years.value);
+            calculatedResult.innerHTML = "Result: " + result;
+        }
+        window.addEventListener("load", start, false)
+    </script>
+</head>
+<body>
+    <p>
+    <label>
+        Initial Investment: <input type="number" id="initMoney" value="100">
+    </label>
+    </p>
+
+    <p>
+    <label>
+        Annual Interest Rate: <input type="number" id="air" value="1.5">
+    </label>
+    </p>
+    <p>
+    <label>
+        Number of Years: <input type="number" id="numYears" value="20">
+    </label>
+    </p>
+    <p><input type="submit" id="Submit" value="Submit"></p>
+    <h2 id="result">Result: $</h2>
+</body>
+</html>

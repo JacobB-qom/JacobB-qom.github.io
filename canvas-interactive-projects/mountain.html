@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>house</title>
+    <script>
+        function start(){
+            console.log("start()");
+            let drawButton = document.getElementById("drawButton");
+            drawButton.addEventListener("click", draw);
+        }
+        function draw(){
+            console.log("draw()");
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext("2d");
+            context.strokeStyle = "black";
+            context.fillStyle = "black";
+            //draw the base
+            context.beginPath();
+            context.moveTo(100, 500);
+            context.lineTo(10,500);
+            context.lineTo(10,450);
+            context.lineTo(100, 450);
+            context.lineTo(100,500);
+            context.lineWidth = 3;
+            context.stroke();
+            // draw the roof
+            context.beginPath();
+            context.moveTo(3, 450);
+            context.lineTo(105, 450);
+            context.lineTo(53, 425);
+            context.lineTo(3,450);
+            context.stroke();
+            //draw the door
+            context.beginPath();
+            context.moveTo(49,500);
+            context.lineTo(49,485);
+            context.lineTo(59,485);
+            context.lineTo(59,500);
+            context.stroke();
+            //draw the windows
+            context.beginPath();
+            context.moveTo(25,485);
+            context.lineTo(25,475);
+            context.lineTo(35,475);
+            context.lineTo(35,485);
+            context.lineTo(24,485);
+            context.stroke();
+            context.beginPath();
+            context.moveTo(83,485);
+            context.lineTo(83,475);
+            context.lineTo(73,475);
+            context.lineTo(73,485);
+            context.lineTo(84,485);
+            context.stroke();
+            //foreground
+            context.beginPath();
+            context.moveTo(0, 500);
+            context.lineTo(1000,500);
+            context.stroke();
+            //background
+            context.beginPath();
+            context.moveTo(150,500);
+            context.lineTo(0,300);
+            context.moveTo(50, 369);
+            context.lineTo(200, 200);
+            context.lineTo(450, 500);
+            context.moveTo(283,300);
+            context.lineTo(500, 150);
+            context.lineTo(680,300);
+            context.moveTo(448,500)
+            context.lineTo(700,280);
+            context.lineTo(1000, 500);
+            context.stroke();
+        }
+        window.addEventListener("load", start);
+    </script>
+</head>
+<body>
+<label>my awe-inspiring scenery
+    <canvas id="canvas" width="1400px" height="600px"></canvas>
+</label>
+<label><input type="button" value="Draw House" id="drawButton"></label>
+</body>
+</html>

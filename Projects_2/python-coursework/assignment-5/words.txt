@@ -1,0 +1,5 @@
+for
+if
+and
+while
+def

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <script>
+      // [FIXED by Claude] Three issues in original code:
+      //   1. Option `id` was set to `voice` (an object) instead of `voice.name` — produced
+      //      "[object SpeechSynthesisVoice]" as the id attribute
+      //   2. `setVoices()` was called on every button click instead of once at startup
+      //   3. The selected voice from the dropdown was never read or applied to the utterance
+      // Fixed: populate voices on load/voiceschanged, use voice.name for option values,
+      // and apply the selected voice when speaking.
+      let voices = null;
+      function setVoices(){
+          console.log("voices()");
+          voices = window.speechSynthesis.getVoices();
+          let result = "";
+          for (let i = 0; i < voices.length; i++) {
+              let voice = voices[i];
+              result += "<option value=\"" + voice.name + "\">";
+              result += voice.name + " (" + voice.lang + ")";
+              result += "</option>";
+          }
+          let voiceMenu = document.getElementById("voices-menu");
+          voiceMenu.innerHTML = result;
+      }
+        function start(){
+            console.log("start");
+            let button = document.getElementById("speak");
+            button.addEventListener("click", buttonHandler);
+            setVoices();
+            window.speechSynthesis.addEventListener("voiceschanged", setVoices);
+      }
+        function buttonHandler(){
+            console.log("buttonHandler()");
+            let text = document.getElementById("text").value;
+            let utterance = new SpeechSynthesisUtterance(text);
+            let synthesizer = window.speechSynthesis;
+            let selectedVoiceName = document.getElementById("voices-menu").value;
+            let allVoices = synthesizer.getVoices();
+            for (let i = 0; i < allVoices.length; i++) {
+                if (allVoices[i].name === selectedVoiceName) {
+                    utterance.voice = allVoices[i];
+                    break;
+                }
+            }
+            synthesizer.speak(utterance);
+        }
+      window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+<h1>web speech</h1>
+<p>
+  <label>text: <input type="text" id="text"></label>
+</p>
+<p>
+  <input type="button" id="speak" value="speak">
+</p>
+<p>
+    <label>Select Voice: <select id="voices-menu"></select></label>
+</p>
+</body>
+</html>

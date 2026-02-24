@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+    let colorPicker;
+    let visitCounter;
+    function start(){
+      colorPicker = document.getElementById("color-picker");
+      visitCounter = document.getElementById("visit-counter");
+      visitCounter.addEventListener("change", visitCountHandler);
+      colorPicker.addEventListener("change", colorPickerHandler);
+    }
+    function visitCountHandler() {
+      let count = window.localStorage.getItem("count");
+      let visitCounter = document.getElementById("visit-counter");
+      if (count != null) {
+        count++;
+      } else {
+        count = 1;
+      }
+        visitCounter.innerHTML = "visit count = " + count;
+        window.localStorage.setItem("count", count);
+        let lastVisit = window.localStorage.getItem("lastVisit");
+        let lastVisitH2 = document.getElementById("last-visited");
+        if (lastVisit != null) {
+          lastVisitH2.innerHTML = "last visited = " + lastVisit;
+        } else {
+          lastVisitH2.innerHTML = "last visited = First Visit";
+        }
+      }
+
+      function colorPickerHandler() {
+        let color = colorPicker.value;
+        document.body.style.backgroundColor = color;
+        window.localStorage.setItem("color", color);
+        if (color != null) {
+          document.body.style.backgroundColor = color;
+          colorPicker.value = color;
+        }
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <h1>web storage</h1>
+  <h2>favorite color</h2>
+  <input type="color" id="color-picker">
+  <h2 id="visit-counter">visit count:</h2>
+  <h2 id="last-visited">last visited: </h2>
+</body>
+</html>

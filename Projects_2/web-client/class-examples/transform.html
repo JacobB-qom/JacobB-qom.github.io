@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>translate</title>
+  <style>
+    div {
+      width: 100px;
+      height: 100px;
+      perspective: 1000px;
+
+    }
+    .card {
+      width:100px;
+      height:100px;
+      border-style: solid;
+      border-width: 1px;
+      border-color: black;
+      border-radius: 15px;
+      text-align:center;
+      font-size: 80px;
+      font-family:"Old English Text MT", serif;
+      box-shadow: 0 0 10px;
+      position: absolute;
+    }
+  </style>
+  <script>
+    function start(){
+      for (var i=0; i<26; i++){
+        // create card node
+        let node = document.createElement("div");
+        // set its class to card
+        node.className = "card";
+        // put a letter of the alphabet on the card
+        node.innerHTML = String.fromCharCode(90 + i);
+        // add card to the webpage
+        document.body.appendChild(node);
+        let x = parseInt(Math.random() * window.innerWidth);
+        let y = parseInt(Math.random() * window.innerHeight);
+        let translate = "translate3d(" + x + "px, " + y + "px, 0px)";
+        node.style.transform = translate;
+
+      }
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+</body>
+</html>

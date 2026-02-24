@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Favorite Image</title>
+    <script type="text/javascript">
+        function start(){
+            console.log("start() ran");
+            img = document.getElementById("img");
+            img.addEventListener("change", chooseImage);
+        }
+        function chooseImage(){
+            if (img.change){
+                document.writeln("<img src=\"https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1724985396832-3QFN5UK5R35GYZGMVPAP/image-asset.jpeg?format=500w\" style=\"border-radius:50px;\">");
+            }
+            else if(img.change){
+                document.writeln("<img src=\"https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1668020035613-7170H1SBRE9AW3DMFMQF/IMG_8490.jpeg?format=500w\" style=\"border-radius:50px;\">");
+            }
+            else if(img.change){
+                document.writeln("<img src=\"https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1663778495379-TO7RYYAWZ6AX56DTRAZI/IMG_6735.jpeg?format=500w\"  width=\"495px\" height=\"375px\" style=\"border-radius:50px;\">");
+            }
+            else if(img.change){
+                document.writeln("<img src=\"https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1663778538400-V92G3GVUVPRYNVPKYYQP/IMG_7572.jpeg?format=500w\" style=\"border-radius:50px;\">");
+            }
+            else {
+                document.writeln("<img src=\"https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1663778474059-RB98USEOYFJ87PK6P8TC/IMG_6661.jpeg?format=500w\" style=\"border-radius:50px;\">");
+            }
+        }
+        window.addEventListener("load", start, false);
+    </script>
+</head>
+<body>
+    <label>
+        image 1<input type="radio" id="imgOne" name="radio" alt="img1">
+    </label>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+    <label>
+        image 2<input type="radio" id="imgTwo" name="radio" alt="img2">
+    </label>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+    <label>
+        image 3<input type="radio" name="radio" alt="img3">
+    </label>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+    <label>
+        image 4<input type="radio" id="imgFour" name="radio" alt="img4">
+    </label>
+    <br>
+<img src="https://images.squarespace-cdn.com/content/v1/5b721f001137a6c31fa8911a/1663778474059-RB98USEOYFJ87PK6P8TC/IMG_6661.jpeg?format=500w\" style=\"border-radius:50px;" id="img">
+</body>
+</html>

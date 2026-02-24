@@ -1,0 +1,37 @@
+header {font-family: "Old English Text MT", serif;
+        font-weight: bolder;
+        text-align:center;
+        font-size:50px;}
+
+h1 {font-family: garamaond, serif;
+    font-weight:bolder;
+    font-size:100px;
+    text-align:center;
+    background-image:url(https://warfarehistorynetwork.com/wp-content/uploads/The-Battle-of-Thermopylae-and-the-Battle-of-Salamis-1-e1590676301601.jpg);
+    text-outline:black 5px;
+    color: white;
+    margin-top:10px;
+    margin-bottom:10px}
+
+h2 {font-family:garamond, serif;
+    font-weight:bolder;
+    font-size:20pt;
+    margin-top:0;
+    padding-top:0;}
+
+div {width:300px;
+      border: 1px solid black;
+      padding: 98px;
+      display:inline-block;}
+
+p {font-family:"Times New Roman", serif;
+    text-align:left;
+    font-size:10pt;}
+
+ul {font-family: garamond, serif;
+    font-size: 10pt;
+    margin-bottom:0;
+    padding-bottom:0;
+    height: 175px;
+    display:inline;}
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+
+    function keyHandler(e){
+      console.log("keyhandler()");
+      console.log("e.code: " + e.code);
+
+      if (e.code === "KeyR"){
+        document.body.style.backgroundColor = "green";
+      }
+      else if (e.code === "KeyG"){
+        document.body.style.backgroundColor = "pink";
+      }
+      else if (e.code === "KeyB"){
+        document.body.style.backgroundColor = "blue";
+      }
+      else{
+        document.body.style.backgroundColor = "white"
+      }
+      window.addEventListener("load", start, false);
+    }
+  </script>
+</head>
+<body>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        function start(){
+            window.addEventListener("mousemove", mouseHandler);
+        }
+        function mouseHandler(e) {
+            window.body.style.opacity = e.pageX / (window.innerWidth * window.innerHeight)
+        }
+        window.addEventListener("load", start);
+    </script>
+</head>
+<body>
+
+</body>
+</html>

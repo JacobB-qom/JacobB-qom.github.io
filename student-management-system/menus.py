@@ -1,0 +1,11 @@
+def welcome():
+    print("##############################################")
+    print("Welcome to the Student Management System.")
+    print("Please select an option from the following.")
+    print("1. Add Student")
+    print("2. Show Student")
+    print("3. Modify Student")
+    print("4. Delete Student")
+    print("5. Query Student")
+    print("6. Exit")
+    print("##############################################")

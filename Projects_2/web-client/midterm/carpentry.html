@@ -1,0 +1,51 @@
+<!--question 1, carpentry.html; Jacob Brenner 700757758; October 15, 2024 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Carpentry</title>
+  <script type="text/javascript">
+    function start() {
+      console.log("start() ran");
+      in1 = document.getElementById("in1");
+      in2 = document.getElementById("in2");
+      submit = document.getElementById("sub");
+      submit.addEventListener("click", build);
+    }
+    function build(){
+      var numRows = in1.value;
+      var numCols = in2.value;
+      var color;
+      document.writeln("<table border='3'>");
+      for (var i = 0; i < numRows; i++) {  // builds the tables rows
+        document.writeln("<tr>");
+        for (var j = 0, k = 0; j < numCols ; j++, k++) { // builds the tables columns for each row
+          if (k%2===0){
+            color = "deepskyblue";
+          } else{
+            color = "salmon";
+          }
+
+          document.writeln("<td style='background-color:" + color + "'" + ">" + Math.floor(Math.random()*10) + "</td>");
+        }
+      }
+      document.writeln("</table>");
+    }
+    window.addEventListener("load", start, false);
+  </script>
+</head>
+<body>
+<div>
+  <h1>Building a Table</h1>
+  <label>rows
+  <input type="text" id="in1" alt=in1 rel="text">
+  </label>
+  <br>
+  <label>cols&nbsp
+    <input type="text" id="in2" alt=in2 rel="text">
+  </label>
+  <br>
+<input type="Submit" id="sub" alt="submit" rel="submit">
+</div>
+</body>
+</html>

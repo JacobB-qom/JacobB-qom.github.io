@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sum of Numbers</title>
+    <script type="text/javascript">
+        function start(){
+            console.log("start() ran");
+            aValue = document.getElementById("a");
+            bValue = document.getElementById("b");
+            submitButton = document.getElementById("Submit");
+            output = document.getElementById("result");
+            submitButton.addEventListener("click", summer);
+        }
+        function summer(){
+        var a = aValue.value;
+        var aChange = a;
+        var b = bValue.value;
+        for (var i = a; i <= b; i++) {
+            aChange = parseFloat(aChange+i);
+        }
+        output.innerHTML = "sum: " + (aChange - 10);
+        }
+        window.addEventListener("load", start, false);
+    </script>
+</head>
+<body>
+    <label>
+        a: <input type="number" id="a">
+    </label>
+    <br>
+    <label>
+        b: <input type="number" id="b">
+    </label>
+    <br>
+    <input type="submit" id="Submit" name="submit">
+    <div id="result">sum: </div>
+</body>
+</html>

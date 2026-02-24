@@ -1,0 +1,214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" Namespace="Model1.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2005">
+        <EntityContainer Name="Model1TargetContainer" >
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="Model1" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" annotation:UseStrongSpatialTypes="false">
+        <EntityContainer Name="Model1Container" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="MyCompanies" EntityType="Model1.MyCompany" />
+          <EntitySet Name="teamleaders" EntityType="Model1.teamleader" />
+          <EntitySet Name="projects" EntityType="Model1.project" />
+          <EntitySet Name="teams" EntityType="Model1.team" />
+          <EntitySet Name="departments" EntityType="Model1.department" />
+          <AssociationSet Name="MyCompanydepartment" Association="Model1.MyCompanydepartment">
+            <End Role="MyCompany" EntitySet="MyCompanies" />
+            <End Role="department" EntitySet="departments" />
+          </AssociationSet>
+          <EntitySet Name="managers" EntityType="Model1.managers" />
+          <AssociationSet Name="teamproject" Association="Model1.teamproject">
+            <End Role="team" EntitySet="teams" />
+            <End Role="project" EntitySet="projects" />
+          </AssociationSet>
+          <AssociationSet Name="teamleaderteam" Association="Model1.teamleaderteam">
+            <End Role="teamleader" EntitySet="teamleaders" />
+            <End Role="team" EntitySet="teams" />
+          </AssociationSet>
+          <AssociationSet Name="projectteam" Association="Model1.projectteam">
+            <End Role="project" EntitySet="projects" />
+            <End Role="team" EntitySet="teams" />
+          </AssociationSet>
+          <AssociationSet Name="managersdepartment" Association="Model1.managersdepartment">
+            <End Role="managers" EntitySet="managers" />
+            <End Role="department" EntitySet="departments" />
+          </AssociationSet>
+          <AssociationSet Name="teamdepartment1" Association="Model1.teamdepartment1">
+            <End Role="team" EntitySet="teams" />
+            <End Role="department" EntitySet="departments" />
+          </AssociationSet>
+          <EntitySet Name="employees" EntityType="Model1.employee" />
+          <AssociationSet Name="employeeteam" Association="Model1.employeeteam">
+            <End Role="employee" EntitySet="employees" />
+            <End Role="team" EntitySet="teams" />
+          </AssociationSet>
+          <AssociationSet Name="managersemployee" Association="Model1.managersemployee">
+            <End Role="managers" EntitySet="managers" />
+            <End Role="employee" EntitySet="employees" />
+          </AssociationSet>
+          <AssociationSet Name="teamleaderemployee" Association="Model1.teamleaderemployee">
+            <End Role="teamleader" EntitySet="teamleaders" />
+            <End Role="employee" EntitySet="employees" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="MyCompany">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="departments" Relationship="Model1.MyCompanydepartment" FromRole="MyCompany" ToRole="department" />
+        </EntityType>
+        <EntityType Name="teamleader">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="teams" Relationship="Model1.teamleaderteam" FromRole="teamleader" ToRole="team" />
+          <NavigationProperty Name="employee" Relationship="Model1.teamleaderemployee" FromRole="teamleader" ToRole="employee" />
+        </EntityType>
+        <EntityType Name="project">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="team" Relationship="Model1.teamproject" FromRole="project" ToRole="team" />
+          <NavigationProperty Name="teams" Relationship="Model1.projectteam" FromRole="project" ToRole="team" />
+        </EntityType>
+        <EntityType Name="team">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="project" Relationship="Model1.teamproject" FromRole="team" ToRole="project" />
+          <NavigationProperty Name="teamleader" Relationship="Model1.teamleaderteam" FromRole="team" ToRole="teamleader" />
+          <Property Name="teamleaderId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="project1" Relationship="Model1.projectteam" FromRole="team" ToRole="project" />
+          <Property Name="projectId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="department" Relationship="Model1.teamdepartment1" FromRole="team" ToRole="department" />
+          <NavigationProperty Name="employees" Relationship="Model1.employeeteam" FromRole="team" ToRole="employee" />
+        </EntityType>
+        <EntityType Name="department">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="MyCompany" Relationship="Model1.MyCompanydepartment" FromRole="department" ToRole="MyCompany" />
+          <Property Name="MyCompanyId" Type="Int32" Nullable="false" />
+          <Property Name="teamId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="manager" Relationship="Model1.managersdepartment" FromRole="department" ToRole="managers" />
+          <NavigationProperty Name="team1" Relationship="Model1.teamdepartment1" FromRole="department" ToRole="team" />
+        </EntityType>
+        <Association Name="MyCompanydepartment">
+          <End Type="Model1.MyCompany" Role="MyCompany" Multiplicity="1" />
+          <End Type="Model1.department" Role="department" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MyCompany">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="department">
+              <PropertyRef Name="MyCompanyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="managers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="department" Relationship="Model1.managersdepartment" FromRole="managers" ToRole="department" />
+          <NavigationProperty Name="employee" Relationship="Model1.managersemployee" FromRole="managers" ToRole="employee" />
+        </EntityType>
+        <Association Name="teamproject">
+          <End Type="Model1.team" Role="team" Multiplicity="1" />
+          <End Type="Model1.project" Role="project" Multiplicity="1" />
+        </Association>
+        <Association Name="teamleaderteam">
+          <End Type="Model1.teamleader" Role="teamleader" Multiplicity="1" />
+          <End Type="Model1.team" Role="team" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="teamleader">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="team">
+              <PropertyRef Name="teamleaderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="projectteam">
+          <End Type="Model1.project" Role="project" Multiplicity="1" />
+          <End Type="Model1.team" Role="team" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="project">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="team">
+              <PropertyRef Name="projectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="managersdepartment">
+          <End Type="Model1.managers" Role="managers" Multiplicity="1" />
+          <End Type="Model1.department" Role="department" Multiplicity="1" />
+        </Association>
+        <Association Name="teamdepartment1">
+          <End Type="Model1.team" Role="team" Multiplicity="1" />
+          <End Type="Model1.department" Role="department" Multiplicity="1" />
+        </Association>
+        <EntityType Name="employee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="team" Relationship="Model1.employeeteam" FromRole="employee" ToRole="team" />
+          <NavigationProperty Name="manager" Relationship="Model1.managersemployee" FromRole="employee" ToRole="managers" />
+          <NavigationProperty Name="teamleader" Relationship="Model1.teamleaderemployee" FromRole="employee" ToRole="teamleader" />
+        </EntityType>
+        <Association Name="employeeteam">
+          <End Type="Model1.employee" Role="employee" Multiplicity="*" />
+          <End Type="Model1.team" Role="team" Multiplicity="1" />
+        </Association>
+        <Association Name="managersemployee">
+          <End Type="Model1.managers" Role="managers" Multiplicity="1" />
+          <End Type="Model1.employee" Role="employee" Multiplicity="1" />
+        </Association>
+        <Association Name="teamleaderemployee">
+          <End Type="Model1.teamleader" Role="teamleader" Multiplicity="1" />
+          <End Type="Model1.employee" Role="employee" Multiplicity="1" />
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+        <Alias Key="Model" Value="Model1" />
+        <Alias Key="Target" Value="Model1.Store" />
+        <EntityContainerMapping CdmEntityContainer="Model1Container" StorageEntityContainer="Model1TargetContainer">
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <edmx:Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>input events</title>
+  <script type="text/javascript">
+    function start(){
+      console.log("start() ran");
+      var textArea = document.getElementById("original");
+      textArea.addEventListener("input", inputHandler);
+
+    }
+    function inputHandler(){
+      // reference to the text area element
+      var textArea = document.getElementById("original");
+      // reference to the paragraph element
+      var outputArea = document.getElementById("copy");
+      // copy the text from the text area into the paragraph element
+      outputArea.innerHTML = textArea.value;
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <h1>input event practice</h1>
+  <p id="copy"></p>
+  <textarea id="original"></textarea>
+</body>
+</html>

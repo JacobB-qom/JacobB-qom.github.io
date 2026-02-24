@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>canvas</title>
+  <script>
+    function start(){
+      console.log("start()");
+
+    }
+    function smiley(){
+
+    let canvas = document.getElementById("canvas");
+    let context = canvas.getContext("2d");
+    // draw head
+      context.beginPath();
+      context.arc(300,300,300,0,3*Math.PI);
+      context.fillStyle = "yellow";
+      context.strokeStyle = "black";
+      context.lineWidth = 3;
+      context.fill();
+      context.stroke();
+      //draw left eye
+      context.beginPath();
+      context.arc(150, 150, 50, 0, 2 * Math.PI);
+      context.fillStyle = "black";
+      context.fill();
+      // draw right eye
+      context.beginPath();
+      context.arc(450, 150, 500, 0, 2 * Math.PI);
+      context.fillStyle = "black";
+      context.fill();
+      // draw mouth
+      context.beginPath();
+      context.arc(300, 300, 150, 0, Math.PI);
+      context.strokeStyle = "black";
+      context.stroke();
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <canvas>
+
+  </canvas>
+</body>
+</html>

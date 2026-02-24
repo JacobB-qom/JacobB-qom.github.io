@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script type="text/javascript">
+    var redButton;
+    var greenButton;
+    var blueButton;
+
+    function start(){
+      console.log("start()");
+      redButton = document.getElementById("red");
+      greenButton = document.getElementById("green");
+      blueButton = document.getElementById("blue");
+
+      redButton.addEventListener("change", radioHandler, false);
+      greenButton.addEventListener("change", radioHandler, false);
+      blueButton.addEventListener("change", radioHandler, false);
+
+    }
+    window.addEventListener("load", start, false);
+
+    function radioHandler(e){
+      console.log("radioHandler()");
+
+      console.log("id = " + e.target.id);
+
+      if (e.target.id === "red"){
+        document.body.style.backgroundColor = "red";
+      }
+      else if(e.target.id === "green"){
+        document.body.style.backgroundColor = "green";
+      }
+      else{
+        document.body.style.backgroundColor = "blue";
+      }
+    }
+    window.addEventListener("load", start, false);
+  </script>
+</head>
+<body>
+  <h1>change event practice</h1>
+<p>
+  <label>red:
+    <input type="radio" id="red" name="color" checked>
+  </label>
+</p>
+  <p>
+    <label>green:
+      <input type="radio" id="green" name="color" checked>
+    </label>
+  </p>
+  <p>
+    <label>blue:
+      <input type="radio" id="blue" name="color" checked>
+    </label>
+  </p>
+</body>
+</html>

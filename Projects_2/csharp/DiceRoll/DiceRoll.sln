@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34031.279
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DiceRoll", "DiceRoll\DiceRoll.csproj", "{2862596C-7DA1-4413-9B8F-4D75EB239CDF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2862596C-7DA1-4413-9B8F-4D75EB239CDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2862596C-7DA1-4413-9B8F-4D75EB239CDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2862596C-7DA1-4413-9B8F-4D75EB239CDF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2862596C-7DA1-4413-9B8F-4D75EB239CDF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {79A6E29E-08DF-4A11-A929-D3BB28105C81}
+	EndGlobalSection
+EndGlobal

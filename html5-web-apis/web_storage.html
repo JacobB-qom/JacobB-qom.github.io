@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>web storage</title>
+    <script>
+      let colorPicker;
+      // [FIXED by Claude] Two issues:
+      //   1. `visitCountHandler()` was never called — visit counting never ran
+      //   2. localStorage key mismatch: stored date as 'last-visited' but read it
+      //      as 'lastVisit', so the "last visited" display was always "First Visit"
+      // Fixed: call visitCountHandler() in start(), and corrected key to 'last-visited'
+      function start(){
+        colorPicker = document.getElementById('color-picker');
+        colorPicker.addEventListener('change', colorPickerHandler);
+        visitCountHandler();
+      }
+      function visitCountHandler(){
+          let count = window.localStorage.getItem('count');
+          let visitCounter = document.getElementById('visit-counter');
+          if (count != null){
+              count++;
+          }
+          else{
+              count = 1;
+          }
+          visitCounter.innerHTML = "visit count = " + count;
+          window.localStorage.setItem('count', count);
+          let lastVisit = window.localStorage.getItem('last-visited');
+          let lastVisitH2 = document.getElementById('last-visited');
+          if (lastVisit != null){
+
+              lastVisitH2.innerHTML = "last visited = " + lastVisit;
+          }
+          else{
+
+              lastVisitH2.innerHTML = "last visited = First Visit";
+
+          }
+          let currentDate = new Date();
+          window.localStorage.setItem('last-visited', currentDate);
+      }
+      function colorPickerHandler(){
+        //get the color
+        let color = colorPicker.value;
+        document.body.style.backgroundColor = color;
+        //store color in web storage
+        window.localStorage.setItem('color', color);
+
+        if (color != null){
+          document.body.style.backgroundColor = color;
+          colorPicker.value = color;
+        }
+      }
+      window.addEventListener("load", start);
+    </script>
+</head>
+<body>
+  <h1>web storage</h1>
+  <h2>favorite color</h2>
+  <input type="color" id="color-picker">
+  <h2 id="visit-counter">visit count: </h2>
+  <h2 id="last-visited">last visited: </h2>
+</body>
+</html>

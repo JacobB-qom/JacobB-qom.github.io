@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stalking Image</title>
+  <style type="text/css">
+    #bird {
+      position: absolute;
+
+    }
+  </style>
+  <script type="text/javascript">
+    var pic;
+    function start(){
+      console.log("start() ran");
+      pic = document.getElementById("bird");
+      window.addEventListener("mousemove", mouseEvent);
+    }
+    function mouseEvent(e){
+      console.log("mouseEvent()");
+      pic.style.top = e.clientY + "px";
+      pic.style.left = e.clientX + "px";
+    }
+    window.addEventListener("load", start, false);
+  </script>
+</head>
+<body>
+  <img src="https://media.cnn.com/api/v1/images/stellar/prod/190414090035-01-cassowary.jpg?q=w_1110,c_fill" alt="bird" id="bird" width="40px" height="40px">
+</body>
+</html>

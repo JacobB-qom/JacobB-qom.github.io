@@ -1,0 +1,20 @@
+UML DIAGRAM 
+FOR ACCOUNT CLASS
+_____________________________________________________________________________________________________________
+Account										|class name								
+-id:int										|private data field for the account id
+-balance:float									|private data field for the account balance
+-annualInterestRate:float							|private data field for the account annual interest rate
+-monthlyInterestRate: float						|private data field for the account monthly interest rate
+_____________________________________________________________________________________________________________
+											|
+getId():int										|id getter	method, returns an integer
+setId(id:int):none								|id setter method, takes an integer
+getBalance():float								|getter method for balance, returns a float
+setBalance(balance:float):none					|setter method for balance takes a float
+getAnnualInterestRate():float						|getter method for annual interest rate, returns a float
+setAnnualInterestRate(annualInterestRate:float):none	|setter method for annual interest rate, takes a float
+getMonthlyInterestRate():float					|getter method for monthly interest rate, returns a float
+withdraw(amount:float):balance -= amount			|withdraw method, takes a float, and returns balance -= the user passed argument
+deposit(amount:float):balance += amount			|deposit method, takes a float, and returns balance += the user passed argument
+_____________________________________________________________________________________________________________

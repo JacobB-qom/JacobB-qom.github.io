@@ -1,0 +1,95 @@
+<!--question 2, magicbox.html; Jacob Brenner 700757758; October 15, 2024 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    div {
+      border-radius:5px;
+      border-style:solid;
+      padding:25px; margin:0;
+      border-width:0;
+      background-color:deepskyblue;
+      width:25px;}
+  </style>
+  <script type="text/javascript">
+    function start(){
+      console.log("start()")
+      document.getElementById("box").addEventListener("mousedown", mouseHandler);
+      document.body.addEventListener("keydown", keyHandler);
+      document.getElementById("box").addEventListener("mousemove", mouseMove);
+
+    }
+    // [FIXED by Claude] Multiple issues in original mouseMove():
+    //   1. `document.log()` doesn't exist — changed to `console.log()`
+    //   2. `pageY` was missing `e.` prefix — would throw ReferenceError
+    //   3. `element.moveTo()` doesn't exist on DOM elements — used CSS positioning
+    //      (`style.left`/`style.top`) to make the box follow the cursor
+    function mouseMove(e){
+      console.log("mouseMove()");
+      console.log("e.clientX=" + e.clientX + " e.clientY=" + e.clientY);
+      var box = document.getElementById("box");
+      box.style.position = "absolute";
+      box.style.left = e.clientX + "px";
+      box.style.top = e.clientY + "px";
+    }
+    function mouseHandler(e) {
+      console.log("mouseHandler()");
+      console.log("e.button = " + e.button);
+      if (e.button === 0) {
+        var color;
+        var i = Math.floor(Math.random()*10) // [FIXED by Claude] Was undeclared global
+        if (i == 0){
+          color = "yellow";
+        }
+        else if (i == 1){
+          color = "blue";
+        }
+        else if (i == 2){
+          color = "green";
+        }
+        else if (i == 3){
+          color = "red";
+        }
+        else if (i == 4){
+          color = "pink";
+        }
+        else if (i == 5){
+          color = "purple";
+        }
+        else if (i == 6){
+          color = "teal";
+        }
+        else if (i == 7){
+          color = "orange";
+        }
+        else if (i == 8){
+          color = "magenta";
+        }
+        else if (i == 9){
+          color = "black";
+        }
+        document.getElementById("box").style.backgroundColor = color;
+      }
+    }
+    function keyHandler(e){
+      console.log("keyHandler()");
+      console.log("e.code: " + e.code);
+
+      if (e.code === "KeyA"){  // turns the box back to deepskyblue
+        document.getElementById("box").style.backgroundColor = "deepskyblue";
+      }
+      else {  // makes every key able to do the same thing
+        document.getElementById("box").style.backgroundColor = "deepskyblue";
+      }
+      // [FIXED by Claude] Removed `window.addEventListener("load", start)` that was
+      // inside keyHandler — it added a duplicate load listener on every keypress
+    }
+    window.addEventListener("load", start);
+  </script>
+  <meta charset="UTF-8">
+  <title>Magic Box</title>
+</head>
+<body>
+  <div id="box">box</div>
+</body>
+</html>

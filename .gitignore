@@ -1,0 +1,50 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Node / JavaScript
+node_modules/
+dist/
+.npm
+
+# Java / Maven
+target/
+*.class
+*.war
+*.jar
+
+# C# / .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Archives (duplicates of source folders)
+*.zip
+*.tar.gz
+*.rar
+
+# Editor / OS junk
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Minishell (team project with nested git)
+minishell/
+
+# Claude internal files
+.claude/

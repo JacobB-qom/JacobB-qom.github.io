@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Moving Image</title>
+  <style type="text/css">
+    #birb {
+      position: relative;
+
+    }
+  </style>
+  <script type="text/javascript">
+    var x = 0;
+    var y = 0;
+    var pic;
+    function start(){
+      console.log("start() ran");
+      pic = document.getElementById("birb");
+      window.addEventListener("keydown", keyEvent);
+    }
+    function keyEvent(e){
+      console.log("keyEvent()");
+      console.log(pic.style.left);
+      if (e.key == "ArrowLeft"){
+        console.log(e.code)
+        x -= 5;
+        pic.style.left = x + "px";
+      }
+      else if(e.key == "ArrowRight"){
+        console.log(e.code)
+        x += 5;
+        pic.style.left = x + "px";
+
+      }
+      else if(e.key == "ArrowDown"){
+        console.log(e.code)
+        y -= 5;
+        pic.style.top = y + "px";
+      }
+      else if(e.key == "ArrowUp"){
+        console.log(e.code)
+        y += 5;
+        pic.style.top = y + "px";
+      }
+    }
+    window.addEventListener("load", start, false);
+  </script>
+</head>
+<body>
+<img src="https://media.cnn.com/api/v1/images/stellar/prod/190414090035-01-cassowary.jpg?q=w_1110,c_fill" alt="birb" width="40px" height="40px" id="birb" style="object-position:50% 50%;">
+</body>
+</html>

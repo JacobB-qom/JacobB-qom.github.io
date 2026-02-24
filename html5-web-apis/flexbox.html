@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>flexbox</title>
+  <style>
+    .container {
+      display: flex;
+      border-style: solid;
+      border-width: 2px;
+      border-radius: 10px;
+      background-color: deepskyblue;
+      padding: 50px;
+      flex-direction: column-reverse;
+
+    }
+    .item {
+      display: flex;
+      border-style: solid;
+      border-width: 2px;
+      border-radius: 10px;
+      background-color: tan;
+      padding: 50px;
+      margin: 20px;
+    }
+    .item:last-child{
+      background-color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item">a</div>
+    <div class="item">a</div>
+    <div class="item">a</div>
+    <div class="item">a</div>
+    <div class="item">a</div>
+  </div>
+</body>
+</html>

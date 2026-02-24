@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+    let timer = null;
+    let interval;
+    function start(){
+      let startButton = document.getElementById("start");
+      let stopButton = document.getElementById("stop");
+      interval = document.getElementById("time");
+      startButton.addEventListener("click", startHandler);
+      stopButton.addEventListener("click", stopHandler);
+    }
+    function startHandler(){
+      timer = window.setInterval(tick, interval.value);
+    }
+    function stopHandler(){
+      window.clearInterval(timer);
+    }
+    function tick(){
+      let r = parseInt(Math.random() * 256);
+      let g = parseInt(Math.random() * 256);
+      let b = parseInt(Math.random() * 256);
+      document.body.style.backgroundColor = ("rgb(" + r + ", " + g + ", " + b + ")");
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+<label><input type="number" id="time" min="100" max="1000" value="500"></label>
+<label><input type="button" value="stop" id="stop"></label>
+<label><input type="button" value="start" id="start"></label>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Area of a Circle in Servlet</title>
+</head>
+<style>
+    label{
+        display: inline-block;
+        float: left;
+        clear: left;
+        width: 185px;
+        text-align: left;
+    }
+    input {
+        display: inline-block;
+        float: left;
+    }
+
+    h3 {
+        font-family:arial;
+        color:blue;
+    }
+</style>
+</head>
+<body bgcolor="lightgreen">
+<form name= "Area of a Circle" action= ${pageContext.request.contextPath}/Demo1/CircleArea method= post>
+    <div>
+        <font face="arial" size="3">
+            <h3> Area of a Circle in Servlet</h3> <br>
+            <label>Enter the radius </label>
+            <input type='numberic' placeholder='radius' name='radius' size='7' autofocus required><br>
+            <br>
+            <input type='submit' name='submit' value='Compute Radius' title='Click here to see the result.'>
+            <input type='reset'  name='reset' value='Clear' title='Click here to clear text box.'>
+        </font> </div>
+</form>
+</body>
+</html>

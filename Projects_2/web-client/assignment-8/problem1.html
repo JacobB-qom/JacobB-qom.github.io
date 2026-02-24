@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teleporting Image</title>
+  <style type="text/css">
+    #image {
+      position: absolute;
+
+    }
+  </style>
+  <script type="text/javascript">
+    var img;
+    function start(){
+      console.log("start() ran");
+      img = document.getElementById("image");
+      window.addEventListener("click", mouseEvent);
+    }
+    function mouseEvent(e){
+      var x = Math.floor(Math.random()*100);
+      var y = Math.floor(Math.random()*100);
+      img.style.left = x + "px";
+      img.style.top = y + "px";
+
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <img src="https://media.cnn.com/api/v1/images/stellar/prod/190414090035-01-cassowary.jpg?q=w_1110,c_fill" id="image"
+  width="20px" height="20px">
+</body>
+</html>

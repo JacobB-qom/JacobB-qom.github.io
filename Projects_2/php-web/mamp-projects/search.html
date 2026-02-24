@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script>
+            var ajax = null;
+            function inputHandler(){
+                console.log("inputhandler");
+
+                let searchBox = document.getElementById("search-box");
+                let text = searchBox.value;
+                console.log("text = " + text);
+
+                ajax.open("GET", "search.php?text=" + text, true);
+                ajax.onreadystatechange = ajaxHandler;
+                ajax.send(null);
+                
+            }
+            function start(){
+                ajax = new XMLHttpRequest();
+                let searchBox = document.getElementById("search-box");
+                searchBox.addEventListener("input", inputHandler);
+            }
+
+            function ajaxHandler(){
+                console.log("readystate: " + ajax.readyState);
+                if (ajax.readyState == 4 && ajax.status == 200){
+                    let matchBox = document.getElementById("matches");
+                    matchBox.innerHTML = ajax.responseText;
+                }
+            }
+            window.addEventListener('load', start);
+        </script>
+        <title>ajax stuff</title>
+    </head>
+    <body>
+            Enter State: <input type="search" id="search-box">
+        <div id="matches"></div>
+    </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mouse Events</title>
+  <script type="text/javascript">
+    function start(){
+      console.log("start()")
+      window.addEventListener("mousedown", mouseHandler);
+
+    }
+    function mouseHandler(e){
+      console.log("mouseHandler()");
+      console.log("e.button = " + e.button);
+
+      if (e.button === 0){
+        document.body.style.backgroundColor = "blue";
+      }
+      else if (e.button === 1){
+        document.body.style.backgroundColor = "red";
+      }
+      else if (e.button === 2){
+        document.body.style.backgroundColor = "yellow";
+      }
+      var result = document.getElementById("where");
+      result.innerHTML = e.pageX + ", " + e.pageY;
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <h1>mouse event</h1>
+  <h2 id="where"></h2>
+</body>
+</html>

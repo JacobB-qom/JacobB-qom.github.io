@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caesar Cypher</title>
+</head>
+<h1>Caesar Cypher Decoder</h1>
+<body>
+<form name="DecodeServlet" action="DecodeServlet" method="get">
+    <!-- Key radio buttons -->
+    <p><label>Key:</label> <br> <br>
+        <label>
+            <select name="key">
+                <option value="A"> Key A</option>
+                <option value="B"> Key B </option>
+            </select>
+        </label>
+    </p>
+    <label>Enter an encoded sentence:
+        <input type="text" placeholder="Decode" name="sentence" size="40" autofocus required />
+    </label><br>
+    <!-- submit choices -->
+    <p><input type = 'submit' name = 'submit' value = 'Submit' />
+        <input type = 'reset' name = 'reset' value = 'Reset' /></p>
+</form>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>wheel events</title>
+    <!-- [FIXED by Claude] Original code was incomplete/broken:
+         `var node = document.createElement` was missing its argument, parentheses,
+         and semicolon. `wheelHandler` had no function body. `start()` was never called.
+         Completed the implementation to create paragraph elements on scroll that
+         display the scroll direction and delta values. -->
+    <script type="text/javascript">
+    function start(){
+        document.addEventListener("wheel", wheelHandler);
+    }
+    function wheelHandler(e){
+        var node = document.createElement("p");
+        var direction = e.deltaY > 0 ? "down" : "up";
+        node.textContent = "Wheel scrolled " + direction + " (deltaY: " + e.deltaY + ")";
+        document.body.appendChild(node);
+    }
+    window.addEventListener("load", start);
+    </script>
+</head>
+<body>
+<h1>Wheel Events</h1>
+<p>Scroll up or down to see wheel events logged below:</p>
+</body>
+</html>

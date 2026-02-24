@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <script>
+    let ajax;
+    function start(){
+      console.log("start()");
+      let button = document.getElementById("button");
+
+      button.addEventListener("click", buttonHandler);
+
+    }
+    function buttonHandler(){
+      console.log("buttonHandler()");
+      // get the url from the textbox
+      let url = document.getElementById("url").value;
+      //make ajax object
+      ajax = new XMLHttpRequest();
+      // set event handler
+      ajax.addEventListener("readystatechange",ajaxHandler);
+
+      // prepare ajax request
+      ajax.open("GET", url, true);
+      // actually send the request
+      ajax.send(null);
+    }
+    function ajaxHandler(){
+      console.log("ajaxHandler()");
+
+      if (ajax.readyState === 4 && ajax.status === 200){
+        let textArea = document.getElementById("raw");
+        textArea.innerHTML = ajax.responseText;
+        // convert json text to object
+        let data = JSON.parse(ajax.responseText);
+
+        let table = "<table>";
+        //go through each entry in JSON data
+          for (var key in data){
+              table += "<tr>";
+              table += "<td>" + key + "</td>";
+              // img src="www.site.cxx"
+              table += "<td><img src='" + data[key] + "'></td>";
+              table += "</tr>";
+          }
+          table += "</table>";
+          document.getElementById('result').innerHTML = table
+      }
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+  <h1>ajax</h1>
+<p>
+  <label>URL: <input type="url" id="url" value="https://api.github.com/emojis"></label>
+</p>
+<p>
+  <input type="button" id="button" value="ajax">
+</p>
+<p>
+  <label>
+    <textarea id="raw"></textarea>
+  </label>
+</p>
+<!-- [FIXED by Claude] Missing element — code referenced document.getElementById('result')
+     but no element with id="result" existed, causing a runtime error when AJAX response arrived -->
+<div id="result"></div>
+</body>
+</html>

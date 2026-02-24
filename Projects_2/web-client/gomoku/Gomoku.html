@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gomoku</title>
+  <script>
+    let turn = true;
+    function board(){
+      var side = 19;
+      var tbody = document.getElementById("tablebody");
+      for (var i = 0; i < side; i++){
+        var row = document.createElement("tr");
+        for (var j = 0; j < side; j++){
+          var cell = document.createElement("td");
+          cell.setAttribute("id", j.toString() + i.toString());
+          row.appendChild(cell);
+        }
+        tbody.appendChild(row);
+      }
+      document.getElementById("canvas").addEventListener("click", processClick, false);
+    }
+    function processClick(e){
+      console.log(e.target);
+        console.log(turn);
+        var showPlayer = document.getElementById("turn");
+        if (turn === true){
+          if (!e.target.hasAttribute("class")) {
+            showPlayer.innerHTML = "It is player 2's turn";
+            e.target.setAttribute("class", "black");
+            turn = false;
+
+          }
+        }
+        else{
+          if (!e.target.hasAttribute("class")) {
+            showPlayer.innerHTML = "It is player 1's turn";
+            e.target.setAttribute("class", "white");
+            turn = true;
+          }
+        }
+    }
+    window.addEventListener("load", board);
+  </script>
+  <style>
+    table{
+      border: 2px solid black;
+      height: 700px;
+      width: 700px;
+      background-color:tan;
+    }
+    tr {
+      border: 2px solid black;
+      height: 10px;
+      width:10px;
+    }
+    td{
+      border: 2px solid black;
+      width: 10px;
+      height: 10px;
+      text-align: center;
+    }
+    .black {background-color: black;}
+    .white {background-color: white;}
+  </style>
+</head>
+<body>
+<h1 id="turn">It is player 1's turn</h1>
+  <table id="canvas" class="tan">
+    <tbody id="tablebody"></tbody>
+  </table>
+</body>
+</html>

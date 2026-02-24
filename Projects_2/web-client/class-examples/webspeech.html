@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+    let voices=null;
+    function setVoices(){
+      voices = window.speechSynthesis.getVoices();
+      let result = "";
+      for (let i = 0; i < voices.length; i++){
+        let voice = voices[i];
+        result += "<option id=\"" + voice + "\">";
+        result += voice.name + "(" + voice.lang + ")";
+        result += "</option>"
+      }
+      let voiceMenu = document.getElementById("voices-menu");
+      voiceMenu.innerHTML = result;
+    }
+    function start(){
+      let button = document.getElementById("speak");
+      button.addEventListener("click", buttonHandler);
+      button.addEventListener("click", setVoices);
+    }
+    function buttonHandler(){
+      let text = document.getElementById("text").value;
+      let utterance = new SpeechSynthesisUtterance(text);
+      let synthesizer = window.speechSynthesis;
+      let voices = synthesizer.getVoices();
+      console.log(voices);
+      synthesizer.speak(utterance);
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+<p>
+  <label>text: <input type="text" id="text"></label>
+</p>
+<p>
+  <input type="button" id="speak" value="speak">
+</p>
+<p>
+  <label>Select Voice: <select id="voices-menu"></select></label>
+</p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        let number;
+        function start(){
+            number = document.getElementById("number");
+            let drawButton = document.getElementById("draw");
+            drawButton.addEventListener("click", draw);
+        }
+        function draw(){
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext("2d");
+            context.strokeStyle = "black";
+            context.lineWidth = 3;
+            for (let i = 0; i < number.value; i++){
+                let x = parseInt(Math.random() * window.innerWidth);
+                let y = parseInt(Math.random() * window.innerHeight);
+                context.moveTo(x,y);
+                x = parseInt(Math.random() * window.innerWidth);
+                y = parseInt(Math.random() * window.innerHeight);
+                context.lineTo(x, y);
+                context.stroke()
+            }
+        }
+        window.addEventListener("load", start);
+    </script>
+</head>
+<body>
+<p><label><canvas id="canvas" width="1000px" height="700px"></canvas></label></p>
+<p><label><input type="number" value="1000" id="number"></label></p>
+<p><label><input type="button" value="draw" id="draw"></label></p>
+</body>
+</html>

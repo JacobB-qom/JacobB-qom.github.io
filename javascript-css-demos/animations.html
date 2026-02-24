@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>animations</title>
+  <style>
+    #box{position: absolute;
+        width: 100px;
+        height: 100px;
+        background-color: deeppink;
+        border-style: solid;
+        border-width: 2px;
+        border-color: black;
+        border-radius: 25px;
+        text-align: center;
+        animation: boxAnimation linear 5s 1s infinite normal;
+    }
+    @keyframes boxAnimation{
+        /* beginning of animation*/
+        0%{
+            background-color: deeppink;
+            width:100px;
+            height:100px;
+            top: 0;
+            left: 0;
+        }
+        25%{
+            background-color: deepskyblue;
+            width:200px;
+            height:100px;
+            top: 0;
+            left: 500px;
+        }
+        50%{
+            background-color: forestgreen;
+            width:200px;
+            height:200px;
+            top: 500px;
+            left: 0;
+        }
+        75%{
+            background-color: yellow;
+            width:100px;
+            height:200px;
+            top: 500px;
+            left: 500px;
+        }
+        /*end of animation*/
+        100%{
+            background-color: deeppink;
+            width:100px;
+            height:100px;
+            top: 0;
+            left: 0;
+        }
+    }
+  </style>
+</head>
+<body>
+  <h1> animations </h1>
+  <div id="box">hello</div>
+</body>
+</html>

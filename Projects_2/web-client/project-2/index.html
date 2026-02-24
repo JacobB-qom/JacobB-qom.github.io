@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-US">   
+        <head>
+            <title>project2</title>
+            <meta charset="utf-8">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+            <style>
+                a:hover{cursor:grab;}
+                #h1_col {background-color: bisque; width: 303px;
+                font-family: 'DM Serif Display', serif;
+                font-size: 3vw;
+                font-weight: bold;
+                color:brown;
+                }
+                #div_1 {background-color: goldenrod;}
+                #box {
+                    font-size:96px;
+                    font-family:'DM Serif Display', serif;
+                    font-weight: 400;
+                    color:azure;
+                    width:550px;
+                    height: 600px;
+                    padding: 10px, 5px, 30px, 40px;
+                    border: 20px rebeccapurple;
+                    outline: 4px solid black;
+                    margin: 15px 30px;
+                    overflow: hidden;	
+                    background-color: aquamarine;	
+                    background-image: url("https://jaysbirdbarn.com/wp-content/uploads/2016/11/KingletRubyCrownedMaleTinney-571x675.jpg");
+                    position: relative;
+                    right: 15px;
+                    bottom: -15px;
+                }
+                #se_1 {display:grid;
+                grid-area: auto 60px 40px;
+                grid-template-columns: auto;
+                grid-template-rows: auto;
+                background-color:antiquewhite;
+                font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+                position: absolute;
+                right: 50px;
+                bottom: -20px;
+            }
+            #sp_1 {background-color: cadetblue;
+                font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                font-size:x-large;
+                font-weight:lighter;
+                position:absolute;
+                left: -20px;
+                top: 15px;
+            }
+            #sp_2 {background-color:chocolate;
+                font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                font-size:xx-large;
+                font-weight: bolder;
+                position: relative;
+                right: 100px;
+                bottom: -40px;
+            }        
+            </style>
+        </head>
+        <a href="https://jaysbirdbarn.com/wp-content/uploads/2016/11/KingletRubyCrownedMaleTinney-571x675.jpg" target="blank" width="10px", height="20px">
+<main>
+<body>
+    <h1 id="h1_col">Lobster Bisque</h1><br>
+    <div id="box">This is a bird box</div>
+    <section id="se_1">a grid box parent
+        <span id="sp_1">this is a grid box child</span>
+        <span id="sp_2">this is another grid box child</span>
+    </section>
+</body>
+</main>
+</html>

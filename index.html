@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Brenner — Developer Portfolio</title>
+  <style>
+    :root {
+      --navy:    #1a2e52;
+      --blue:    #2563eb;
+      --accent:  #3b82f6;
+      --light:   #eff6ff;
+      --bg:      #f8fafc;
+      --card:    #ffffff;
+      --border:  #e2e8f0;
+      --text:    #1e293b;
+      --muted:   #64748b;
+      --tag-bg:  #dbeafe;
+      --tag-fg:  #1d4ed8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 56px;
+    }
+    nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--navy); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+    nav a:hover { color: var(--blue); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: white; padding: 5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: .5rem; }
+    .hero .subtitle { font-size: 1.15rem; opacity: .85; margin-bottom: 1.5rem; }
+    .hero .tagline { font-size: 1rem; opacity: .7; max-width: 600px; margin: 0 auto 2rem; }
+    .hero-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .4rem;
+           padding: .55rem 1.3rem; border-radius: 8px; font-size: .9rem;
+           font-weight: 600; text-decoration: none; transition: all .2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,.5); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); border-color: white; }
+
+    /* SECTIONS */
+    section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+                     text-transform: uppercase; color: var(--blue); margin-bottom: .5rem; }
+    .section-title { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800;
+                     color: var(--navy); margin-bottom: 2.5rem; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; }
+    .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+                  padding: 1.2rem 1.4rem; }
+    .skill-card h4 { font-size: .8rem; font-weight: 700; text-transform: uppercase;
+                     letter-spacing: .06em; color: var(--blue); margin-bottom: .7rem; }
+    .skill-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+    /* FEATURED PROJECTS */
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.6rem; display: flex; flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 30px rgba(37,99,235,.12); transform: translateY(-3px); }
+    .project-card .badge {
+      display: inline-block; font-size: .72rem; font-weight: 700; padding: .25rem .7rem;
+      border-radius: 99px; margin-bottom: .9rem; width: fit-content;
+    }
+    .badge-capstone { background: #fef3c7; color: #92400e; }
+    .badge-fullstack { background: #dcfce7; color: #166534; }
+    .badge-backend   { background: #ede9fe; color: #5b21b6; }
+    .badge-frontend  { background: #fce7f3; color: #9d174d; }
+    .badge-ml        { background: #d1fae5; color: #065f46; }
+    .badge-java      { background: #fff7ed; color: #9a3412; }
+    .badge-php       { background: #f3e8ff; color: #6b21a8; }
+    .badge-csharp    { background: #e0f2fe; color: #075985; }
+    .project-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+    .project-card .desc { font-size: .9rem; color: var(--muted); margin-bottom: 1.2rem; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+    .tag { font-size: .75rem; font-weight: 600; background: var(--tag-bg);
+           color: var(--tag-fg); padding: .2rem .6rem; border-radius: 6px; }
+    .project-link { font-size: .85rem; font-weight: 600; color: var(--blue);
+                    text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; }
+    .project-link:hover { text-decoration: underline; }
+    .project-link svg { width: 14px; height: 14px; }
+
+    /* MORE PROJECTS TABLE */
+    .more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: .5rem; }
+    .mini-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+                 padding: 1rem 1.2rem; }
+    .mini-card h4 { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+    .mini-card p  { font-size: .82rem; color: var(--muted); margin-bottom: .6rem; }
+    .mini-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .mini-tag { font-size: .7rem; background: var(--border); color: var(--muted);
+                padding: .15rem .5rem; border-radius: 5px; }
+
+    /* EDUCATION */
+    .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+                padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+    .edu-icon { width: 52px; height: 52px; background: var(--light); border-radius: 12px;
+                display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+                flex-shrink: 0; }
+    .edu-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .edu-body .school { color: var(--muted); margin: .2rem 0; }
+    .edu-body .date { font-size: .85rem; color: var(--blue); font-weight: 600; }
+    .coursework { margin-top: .8rem; font-size: .85rem; color: var(--muted); }
+    .coursework strong { color: var(--text); }
+
+    /* CONTACT */
+    #contact { text-align: center; padding: 4rem 2rem; }
+    #contact .section-title { margin-bottom: .8rem; }
+    #contact p { color: var(--muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-chip { display: inline-flex; align-items: center; gap: .5rem;
+                    background: var(--card); border: 1px solid var(--border); border-radius: 99px;
+                    padding: .5rem 1.2rem; font-size: .9rem; color: var(--text);
+                    text-decoration: none; transition: all .2s; }
+    .contact-chip:hover { border-color: var(--blue); color: var(--blue);
+                          box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 1.5rem 2rem;
+             text-align: center; font-size: .83rem; color: var(--muted); }
+
+    /* DIVIDER */
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    @media (max-width: 640px) {
+      nav ul { gap: .8rem; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Jacob Brenner</a>
+  <ul>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Jacob Brenner</h1>
+  <p class="subtitle">Software Developer &mdash; Full-Stack &bull; Web &bull; Backend</p>
+  <p class="tagline">B.S. Computer Science &mdash; Software Development Focus, University of Central Missouri (May 2025). I build web apps, real-time systems, and tools across Python, JavaScript, Java, C#, and PHP.</p>
+  <div class="hero-links">
+    <a href="https://github.com/JacobB-qom" class="btn btn-primary" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.57.1.78-.25.78-.55v-1.92C5.8 21.1 5.13 19 5.13 19c-.52-1.33-1.27-1.68-1.27-1.68-1.04-.7.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a10.97 10.97 0 012.87-.39c.97.01 1.95.13 2.87.39 2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.37-5.25 5.65.41.36.78 1.06.78 2.13v3.16c0 .3.2.66.79.55A11.52 11.52 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub
+    </a>
+    <a href="mailto:jacob.brenner5@icloud.com" class="btn btn-outline">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      Email Me
+    </a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I work with</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Languages</h4>
+      <p>Python, JavaScript, Java, C#, C, C++, PHP, SQL, Bash, HTML / CSS</p>
+    </div>
+    <div class="skill-card">
+      <h4>Web Frameworks</h4>
+      <p>Flask, Flask-SocketIO, Django, Spring Boot, Servlets / JSP</p>
+    </div>
+    <div class="skill-card">
+      <h4>Frontend</h4>
+      <p>Vanilla JS, HTML5 Canvas, Webpack, Bootstrap, Jinja2, CSS3 Animations</p>
+    </div>
+    <div class="skill-card">
+      <h4>Databases</h4>
+      <p>SQLite, MySQL, PostgreSQL, SQLAlchemy ORM, JDBC, SQLite3</p>
+    </div>
+    <div class="skill-card">
+      <h4>ML / Data</h4>
+      <p>scikit-learn, Pandas, feature engineering, one-hot encoding, linear regression</p>
+    </div>
+    <div class="skill-card">
+      <h4>Tools &amp; Practices</h4>
+      <p>Git / GitHub, Webpack, Linux, Docker, Agile / Scrum, Visual Studio, MAMP</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+  <p class="section-label">Selected work</p>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="featured-grid">
+
+    <!-- Wavelength -->
+    <div class="project-card">
+      <span class="badge badge-capstone">&#9733; Senior Capstone</span>
+      <h3>Wavelength Secure Messenger</h3>
+      <p class="desc">Led a team to design and deliver a real-time encrypted messaging platform with multi-room chat, direct messaging, and full user authentication. Architected the WebSocket event flow and relational database schema.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Flask-SocketIO</span>
+        <span class="tag">SQLAlchemy</span><span class="tag">SQLite</span><span class="tag">Jinja2</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/wavelength-secure-messenger" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- Flask Multi-Page -->
+    <div class="project-card">
+      <span class="badge badge-fullstack">Full-Stack Web</span>
+      <h3>Flask Multi-Page Application</h3>
+      <p class="desc">Multi-page web app with user login/registration, real-time chat rooms, and direct messaging. Implements session-based authentication with hashed passwords and WebSocket integration via Flask-SocketIO.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Flask-SocketIO</span>
+        <span class="tag">HTML/CSS</span><span class="tag">Jinja2</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/flask-multipage-app" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- Flask Real-Time Chat -->
+    <div class="project-card">
+      <span class="badge badge-fullstack">Full-Stack Web</span>
+      <h3>Flask Real-Time Chat</h3>
+      <p class="desc">WebSocket-powered chat application with dynamic room creation and real-time message broadcasting. Demonstrates event-driven server architecture with persistent connections.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Flask-SocketIO</span>
+        <span class="tag">HTML/CSS</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/flask-realtime-chat" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- Student Management System -->
+    <div class="project-card">
+      <span class="badge badge-backend">Backend &amp; Database</span>
+      <h3>Student Management System</h3>
+      <p class="desc">CLI application with user authentication, CRUD operations for student records, and grade tracking across multiple courses. Manages relational data between users, students, courses, and grades via SQLAlchemy ORM.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">SQLAlchemy</span><span class="tag">SQLite</span>
+        <span class="tag">Authentication</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/student-management-system" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- Linear Regression -->
+    <div class="project-card">
+      <span class="badge badge-ml">Machine Learning</span>
+      <h3>Housing Price Predictor</h3>
+      <p class="desc">Linear regression model for housing price prediction with feature engineering and one-hot encoding for categorical variables. Bridges ML pipeline with relational database storage via SQLAlchemy.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span>
+        <span class="tag">SQLAlchemy</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/linear-regression-housing" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- Gomoku -->
+    <div class="project-card">
+      <span class="badge badge-frontend">Frontend</span>
+      <h3>Gomoku (Five-in-a-Row)</h3>
+      <p class="desc">Browser-based implementation of the Gomoku board game with full game logic, win detection, an interactive HTML5 Canvas board, and a Webpack build pipeline.</p>
+      <div class="tags">
+        <span class="tag">JavaScript</span><span class="tag">HTML5 Canvas</span><span class="tag">CSS3</span>
+        <span class="tag">Webpack</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/Projects_2/web-client/gomoku" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- MySQL Quiz App -->
+    <div class="project-card">
+      <span class="badge badge-java">Java Web</span>
+      <h3>MySQL Quiz Web Application</h3>
+      <p class="desc">MySQL-backed quiz web application using Java Servlets as controllers and JSP for views. Built with Maven, following MVC architecture, and deployed to Apache Tomcat.</p>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">Servlets</span><span class="tag">JSP</span>
+        <span class="tag">MySQL</span><span class="tag">Maven</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/Projects_2/java-web/quiz-app" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- PHP CRUD -->
+    <div class="project-card">
+      <span class="badge badge-php">PHP / Web</span>
+      <h3>PHP CRUD &amp; Auth System</h3>
+      <p class="desc">Server-side web project covering user registration and login with session management, full CRUD operations against MySQL, and practical security demonstrations including XSS and SQL injection prevention.</p>
+      <div class="tags">
+        <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Sessions</span>
+        <span class="tag">Security</span><span class="tag">CRUD</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/Projects_2/php-web/mamp-projects" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+    <!-- C# WinForms -->
+    <div class="project-card">
+      <span class="badge badge-csharp">Desktop / C#</span>
+      <h3>C# WinForms Applications</h3>
+      <p class="desc">Collection of C# Windows Forms GUI applications including a final project, ER diagram database assignments, and graded homework covering console apps, control flow, and data processing.</p>
+      <div class="tags">
+        <span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">.NET</span>
+        <span class="tag">SQL</span>
+      </div>
+      <a href="https://github.com/JacobB-qom/JacobB-qom.github.io/tree/main/Projects_2/csharp" class="project-link" target="_blank" rel="noopener">
+        View on GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- MORE PROJECTS -->
+  <h3 style="font-size:1rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:3rem;margin-bottom:1rem;">More Projects</h3>
+  <div class="more-grid">
+    <div class="mini-card">
+      <h4>Student Records (JSON)</h4>
+      <p>File-based student records manager with regex validation and persistent JSON storage.</p>
+      <div class="mini-tags"><span class="mini-tag">Python</span><span class="mini-tag">JSON</span><span class="mini-tag">Regex</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>JavaScript Calculator</h4>
+      <p>Web-based calculator with a full Webpack build pipeline.</p>
+      <div class="mini-tags"><span class="mini-tag">JavaScript</span><span class="mini-tag">HTML/CSS</span><span class="mini-tag">Webpack</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>Canvas Interactive Projects</h4>
+      <p>Animations, browser games, and visual effects using HTML5 Canvas API.</p>
+      <div class="mini-tags"><span class="mini-tag">JavaScript</span><span class="mini-tag">HTML5 Canvas</span><span class="mini-tag">CSS</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>HTML5 Web APIs</h4>
+      <p>AJAX, Flexbox/Grid, Web Storage, and Web Speech API implementations.</p>
+      <div class="mini-tags"><span class="mini-tag">JavaScript</span><span class="mini-tag">HTML5</span><span class="mini-tag">CSS3</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>Multi-Page Organization Site</h4>
+      <p>Full club/organization website with home, about, officers, events, and sign-up pages.</p>
+      <div class="mini-tags"><span class="mini-tag">JavaScript</span><span class="mini-tag">HTML5</span><span class="mini-tag">Webpack</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>Java Portfolio (20+ Demos)</h4>
+      <p>Progressive Servlet/JSP demos including Caesar Cipher web app and algorithm visualizations.</p>
+      <div class="mini-tags"><span class="mini-tag">Java</span><span class="mini-tag">Servlets</span><span class="mini-tag">JSP</span><span class="mini-tag">MySQL</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>Python Tkinter GUI Apps</h4>
+      <p>Tkinter apps including a full Deck of Cards GUI and a file editor.</p>
+      <div class="mini-tags"><span class="mini-tag">Python</span><span class="mini-tag">Tkinter</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>CS Fundamentals (Python)</h4>
+      <p>12 assignments covering data structures, OOP, file I/O, serialization, and simulation.</p>
+      <div class="mini-tags"><span class="mini-tag">Python</span><span class="mini-tag">Data Structures</span><span class="mini-tag">OOP</span></div>
+    </div>
+    <div class="mini-card">
+      <h4>Java Fundamentals (20 Assignments)</h4>
+      <p>OOP, file I/O, Swing GUI, game logic, and data processing in Java.</p>
+      <div class="mini-tags"><span class="mini-tag">Java</span><span class="mini-tag">Swing</span><span class="mini-tag">OOP</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-body">
+      <h3>B.S. Computer Science &mdash; Software Development</h3>
+      <p class="school">University of Central Missouri</p>
+      <p class="date">May 2025</p>
+      <p class="coursework">
+        <strong>Relevant coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming,
+        Database Systems, Web Development (Client-Side + Server-Side), Machine Learning,
+        Systems Programming (C), Software Engineering, GUI Programming
+      </p>
+      <p class="coursework" style="margin-top:.5rem;">
+        <strong>Capstone:</strong> Led team design and delivery of Wavelength, a production-quality real-time encrypted messaging platform.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title" style="margin-bottom:.8rem;">Let's Connect</h2>
+  <p>Open to entry-level and junior developer roles. Feel free to reach out.</p>
+  <div class="contact-links">
+    <a href="mailto:jacob.brenner5@icloud.com" class="contact-chip">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      jacob.brenner5@icloud.com
+    </a>
+    <a href="https://github.com/JacobB-qom" class="contact-chip" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.57.1.78-.25.78-.55v-1.92C5.8 21.1 5.13 19 5.13 19c-.52-1.33-1.27-1.68-1.27-1.68-1.04-.7.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.27-5.23-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a10.97 10.97 0 012.87-.39c.97.01 1.95.13 2.87.39 2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.37-5.25 5.65.41.36.78 1.06.78 2.13v3.16c0 .3.2.66.79.55A11.52 11.52 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      github.com/JacobB-qom
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Jacob Brenner &mdash; B.S. Computer Science, University of Central Missouri (May 2025)</p>
+</footer>
+
+</body>
+</html>

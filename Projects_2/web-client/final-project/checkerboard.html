@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+    function start(){
+      let drawButton = document.getElementById("draw");
+      drawButton.addEventListener("click", draw);
+    }
+    function draw(){
+      let canvas = document.getElementById("canvas");
+      let context = canvas.getContext("2d");
+      context.strokeStyle = "black";
+      context.lineWidth = 2;
+      // row 1
+      context.beginPath();
+      context.moveTo(0,0);
+      context.lineTo(20,0);
+      context.lineTo(20,20);
+      context.lineTo(0,20);
+      context.lineTo(0,0);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,0); // x + 20
+      context.lineTo(40,0); // x + 20
+      context.lineTo(40,20); // y + 20
+      context.lineTo(20,20); // x-20
+      context.lineTo(20,0); // y - 20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,0); // x + 20
+      context.lineTo(60,0); // x + 20
+      context.lineTo(60,20); // y + 20
+      context.lineTo(40,20); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,0); // x + 20
+      context.lineTo(80,0); // x + 20
+      context.lineTo(80,20); // y + 20
+      context.lineTo(60,20); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,0); // x + 20
+      context.lineTo(100,0); // x + 20
+      context.lineTo(100,20); // y + 20
+      context.lineTo(80,20); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,0); // x + 20
+      context.lineTo(120,0); // x + 20
+      context.lineTo(120,20); // y + 20
+      context.lineTo(100,20); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,0); // x + 20
+      context.lineTo(140,0); // x + 20
+      context.lineTo(140,20); // y + 20
+      context.lineTo(120,20); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,0); // x + 20
+      context.lineTo(160,0); // x + 20
+      context.lineTo(160,20); // y + 20
+      context.lineTo(140,20); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      // row 2
+      context.beginPath();
+      context.moveTo(0,20);
+      context.lineTo(20,20);
+      context.lineTo(20,40);
+      context.lineTo(0,40);
+      context.lineTo(0,20);
+      context.fillStyle = "black";
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,20); // x + 20
+      context.lineTo(40,20); // x + 20
+      context.lineTo(40,40); // y + 20
+      context.lineTo(20,40);
+      context.lineTo(20,20); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,20); // x + 20
+      context.lineTo(60,20); // x + 20
+      context.lineTo(60,40); // y + 20
+      context.lineTo(40,40); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,20); // x + 20
+      context.lineTo(80,20); // x + 20
+      context.lineTo(80,40); // y + 20
+      context.lineTo(60,40); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,20); // x + 20
+      context.lineTo(100,20); // x + 20
+      context.lineTo(100,40); // y + 20
+      context.lineTo(80,40); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,20); // x + 20
+      context.lineTo(120,20); // x + 20
+      context.lineTo(120,40); // y + 20
+      context.lineTo(100,40); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,20); // x + 20
+      context.lineTo(140,20); // x + 20
+      context.lineTo(140,40); // y + 20
+      context.lineTo(120,40); // x-20
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,20); // x + 20
+      context.lineTo(160,20); // x + 20
+      context.lineTo(160,40); // y + 20
+      context.lineTo(140,40); // x-20
+      context.stroke();
+      // row 3
+      context.beginPath();
+      context.moveTo(0,40);
+      context.lineTo(20,40);
+      context.lineTo(20,60);
+      context.lineTo(0,60);
+      context.lineTo(0,40);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,40); // x + 20
+      context.lineTo(40,40); // x + 20
+      context.lineTo(40,60); // y + 20
+      context.lineTo(20,60); // x-20
+      context.lineTo(20,40); // y - 20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,40); // x + 20
+      context.lineTo(60,40); // x + 20
+      context.lineTo(60,60); // y + 20
+      context.lineTo(40,60); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,40); // x + 20
+      context.lineTo(80,40); // x + 20
+      context.lineTo(80,60); // y + 20
+      context.lineTo(60,60); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,40); // x + 20
+      context.lineTo(100,40); // x + 20
+      context.lineTo(100,60); // y + 20
+      context.lineTo(80,60); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,40); // x + 20
+      context.lineTo(120,40); // x + 20
+      context.lineTo(120,60); // y + 20
+      context.lineTo(100,60); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,40); // x + 20
+      context.lineTo(140,40); // x + 20
+      context.lineTo(140,60); // y + 20
+      context.lineTo(120,60); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,40); // x + 20
+      context.lineTo(160,40); // x + 20
+      context.lineTo(160,60); // y + 20
+      context.lineTo(140,60); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      //row4
+      context.beginPath();
+      context.moveTo(0,60);
+      context.lineTo(20,60);
+      context.lineTo(20,80);
+      context.lineTo(0,80);
+      context.lineTo(0,60);
+      context.fillStyle = "black";
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,60); // x + 20
+      context.lineTo(40,60); // x + 20
+      context.lineTo(40,80); // y + 20
+      context.lineTo(20,80);
+      context.lineTo(20,60); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,60); // x + 20
+      context.lineTo(60,60); // x + 20
+      context.lineTo(60,80); // y + 20
+      context.lineTo(40,80); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,60); // x + 20
+      context.lineTo(80,60); // x + 20
+      context.lineTo(80,80); // y + 20
+      context.lineTo(60,80); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,60); // x + 20
+      context.lineTo(100,60); // x + 20
+      context.lineTo(100,80); // y + 20
+      context.lineTo(80,80); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,60); // x + 20
+      context.lineTo(120,60); // x + 20
+      context.lineTo(120,80); // y + 20
+      context.lineTo(100,80); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,60); // x + 20
+      context.lineTo(140,60); // x + 20
+      context.lineTo(140,80); // y + 20
+      context.lineTo(120,80); // x-20
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,60); // x + 20
+      context.lineTo(160,60); // x + 20
+      context.lineTo(160,80); // y + 20
+      context.lineTo(140,80); // x-20
+      context.stroke();
+      // row 5
+      context.beginPath();
+      context.moveTo(0,80);
+      context.lineTo(20,80);
+      context.lineTo(20,100);
+      context.lineTo(0,100);
+      context.lineTo(0,80);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,80); // x + 20
+      context.lineTo(40,80); // x + 20
+      context.lineTo(40,100); // y + 20
+      context.lineTo(20,100); // x-20
+      context.lineTo(20,80); // y - 20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,80); // x + 20
+      context.lineTo(60,80); // x + 20
+      context.lineTo(60,100); // y + 20
+      context.lineTo(40,100); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,80); // x + 20
+      context.lineTo(80,80); // x + 20
+      context.lineTo(80,100); // y + 20
+      context.lineTo(60,100); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,80); // x + 20
+      context.lineTo(100,80); // x + 20
+      context.lineTo(100,100); // y + 20
+      context.lineTo(80,100); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,80); // x + 20
+      context.lineTo(120,80); // x + 20
+      context.lineTo(120,100); // y + 20
+      context.lineTo(100,100); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,80); // x + 20
+      context.lineTo(140,80); // x + 20
+      context.lineTo(140,100); // y + 20
+      context.lineTo(120,100); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,80); // x + 20
+      context.lineTo(160,80); // x + 20
+      context.lineTo(160,100); // y + 20
+      context.lineTo(140,100); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      //row 6
+      context.beginPath();
+      context.moveTo(0,100);
+      context.lineTo(20,100);
+      context.lineTo(20,120);
+      context.lineTo(0,120);
+      context.lineTo(0,100);
+      context.fillStyle = "black";
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,100); // x + 20
+      context.lineTo(40,100); // x + 20
+      context.lineTo(40,120); // y + 20
+      context.lineTo(20,120);
+      context.lineTo(20,100); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,100); // x + 20
+      context.lineTo(60,100); // x + 20
+      context.lineTo(60,120); // y + 20
+      context.lineTo(40,120); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,100); // x + 20
+      context.lineTo(80,100); // x + 20
+      context.lineTo(80,120); // y + 20
+      context.lineTo(60,120); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,100); // x + 20
+      context.lineTo(100,100); // x + 20
+      context.lineTo(100,120); // y + 20
+      context.lineTo(80,120); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,100); // x + 20
+      context.lineTo(120,100); // x + 20
+      context.lineTo(120,120); // y + 20
+      context.lineTo(100,120); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,100); // x + 20
+      context.lineTo(140,100); // x + 20
+      context.lineTo(140,120); // y + 20
+      context.lineTo(120,120); // x-20
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,100); // x + 20
+      context.lineTo(160,100); // x + 20
+      context.lineTo(160,120); // y + 20
+      context.lineTo(140,120); // x-20
+      context.stroke();
+      context.beginPath();
+      //row7
+      context.moveTo(0,120);
+      context.lineTo(20,120);
+      context.lineTo(20,140);
+      context.lineTo(0,140);
+      context.lineTo(0,120);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,120); // x + 20
+      context.lineTo(40,120); // x + 20
+      context.lineTo(40,140); // y + 20
+      context.lineTo(20,140); // x-20
+      context.lineTo(20,120); // y - 20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,120); // x + 20
+      context.lineTo(60,120); // x + 20
+      context.lineTo(60,140); // y + 20
+      context.lineTo(40,140); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,120); // x + 20
+      context.lineTo(80,120); // x + 20
+      context.lineTo(80,140); // y + 20
+      context.lineTo(60,140); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,120); // x + 20
+      context.lineTo(100,120); // x + 20
+      context.lineTo(100,140); // y + 20
+      context.lineTo(80,140); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,120); // x + 20
+      context.lineTo(120,120); // x + 20
+      context.lineTo(120,140); // y + 20
+      context.lineTo(100,140); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,120); // x + 20
+      context.lineTo(140,120); // x + 20
+      context.lineTo(140,140); // y + 20
+      context.lineTo(120,140); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,120); // x + 20
+      context.lineTo(160,120); // x + 20
+      context.lineTo(160,140); // y + 20
+      context.lineTo(140,140); // x-20
+      context.fillStyle = "black";
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      // row 8
+      context.moveTo(0,140);
+      context.lineTo(20,140);
+      context.lineTo(20,160);
+      context.lineTo(0,160);
+      context.lineTo(0,140);
+      context.fillStyle = "black";
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(20,140); // x + 20
+      context.lineTo(40,140); // x + 20
+      context.lineTo(40,160); // y + 20
+      context.lineTo(20,160);
+      context.lineTo(20,140); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(40,140); // x + 20
+      context.lineTo(60,140); // x + 20
+      context.lineTo(60,160); // y + 20
+      context.lineTo(40,160); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(60,140); // x + 20
+      context.lineTo(80,140); // x + 20
+      context.lineTo(80,160); // y + 20
+      context.lineTo(60,160); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(80,140); // x + 20
+      context.lineTo(100,140); // x + 20
+      context.lineTo(100,160); // y + 20
+      context.lineTo(80,160); // x-20
+      context.fill();
+      context.stroke();
+      context.beginPath();
+      context.moveTo(100,140); // x + 20
+      context.lineTo(120,140); // x + 20
+      context.lineTo(120,160); // y + 20
+      context.lineTo(100,160); // x-20
+      context.stroke();
+      context.beginPath();
+      context.moveTo(120,140); // x + 20
+      context.lineTo(140,140); // x + 20
+      context.lineTo(140,160); // y + 20
+      context.lineTo(120,160); // x-20
+      context.fill()
+      context.stroke();
+      context.beginPath();
+      context.moveTo(140,140); // x + 20
+      context.lineTo(160,140); // x + 20
+      context.lineTo(160,160); // y + 20
+      context.lineTo(140,160); // x-20
+      context.stroke();
+      context.beginPath();
+    }
+
+
+
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+<label>
+  <canvas id="canvas" width="232px" height="232px"></canvas>
+</label>
+<label>
+  <input type="button" id="draw" value="draw">
+</label>
+</body>
+</html>

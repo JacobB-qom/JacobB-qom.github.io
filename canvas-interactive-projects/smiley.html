@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>smiley</title>
+    <script>
+        function start(){
+            console.log("start()");
+            let drawButton = document.getElementById("draw");
+            drawButton.addEventListener("click", smiley);
+        }
+        function smiley(){
+            console.log("smiley()");
+            //head
+            let canvas = document.getElementById("canvas");
+            let context = canvas.getContext("2d");
+            context.strokeStyle = "black";
+            context.fillStyle = "yellow";
+            context.beginPath();
+            context.arc(250,250,250,0, 3*Math.PI);
+            context.fill();
+            context.stroke();
+            //left eyebrow
+            context.beginPath();
+            context.moveTo(100,75);
+            context.lineTo(200,50);
+            context.lineWidth = 10;
+            context.stroke();
+            //left eye
+            context.beginPath();
+            context.arc(150,150,50,0,2*Math.PI);
+            context.fillStyle = "black";
+            context.fill();
+            //right eyebrow
+            context.beginPath();
+            context.moveTo(350, 75);
+            context.lineTo(450, 50);
+            context.stroke();
+            //right eye
+            context.beginPath();
+            context.arc(450,150,50,0,2*Math.PI);
+            context.fillStyle = "black";
+            context.fill();
+            //mouth
+            context.beginPath();
+            context.arc(300,300,100,0,Math.PI);
+            context.strokeStyle = "black";
+            context.lineWidth = 10;
+            context.stroke();
+        }
+        window.addEventListener("load", start);
+    </script>
+    <style>
+        canvas {
+            border-color: black;
+            border-width: 1px;
+            border-style:solid;
+        }
+    </style>
+</head>
+<body style="text-align:center;">
+    <label>
+        <canvas id="canvas" width="500px" height="500px"></canvas>
+    </label>
+    <br>
+    <label>
+        <input type="button" value="Draw Smiley" id="draw">
+    </label>
+</body>
+</html>

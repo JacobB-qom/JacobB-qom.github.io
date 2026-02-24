@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <script>
+    let ajax;
+    function start(){
+      let button = document.getElementById("button");
+      button.addEventListener("click", buttonHandler);
+    }
+    function buttonHandler() {
+      let url = document.getElementById("url").value;
+      ajax = new XMLHttpRequest();
+      ajax.addEventListener("readystatechange", ajaxHandler);
+      ajax.open("GET", url, true);
+      ajax.send(null);
+    }
+    function ajaxHandler(){
+      if (ajax.readyState === 4 && ajax.status === 200){
+        let textArea = document.getElementById("raw");
+        textArea.innerHTML = ajax.responseText;
+        let data = JSON.parse(ajax.responseText);
+        let table ="<table>"
+        for (var key in data) {
+          table += "<tr>";
+          table += "<td>" + key + "</td>";
+          table += "<td><img src='" + data[key] + "'></td>";
+          table += "</tr>";
+        }
+        table += "</table>";
+        document.getElementById("result").innerHTML = table;
+      }
+    }
+    window.addEventListener("load", start);
+  </script>
+</head>
+<body>
+<p>
+  <label>URL: <input type="url" id="url" value="https://api.github.com/emojis"></label>
+</p>
+<p>
+  <label><input type="button" id="button" value="ajax"></label>
+</p>
+<p>
+  <label>
+    <textarea id="raw"></textarea>
+  </label>
+</p>
+</body>
+</html>

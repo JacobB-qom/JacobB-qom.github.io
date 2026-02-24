@@ -1,0 +1,63 @@
+nav {font-size:x-large;
+    text-align:center;}
+h1 {font-size:xxx-large;
+    text-align:center;
+    font-family: "Blackadder ITC", serif;
+    background-color:black;
+    color:white;
+    font-style: italic;
+}
+div1 {
+  font-family: monospace, serif;
+  text-align:center;
+}
+fancy-box1 {
+  width: auto;
+  height: auto;
+  border-style: solid;
+  border-color:black;
+  border-width: 1px;
+  border-radius: 50px;
+  background-color: black;
+  color:white;
+  padding: 10px;
+  margin: 150px;
+  box-shadow: 0 0 5px rgb(128, 128, 128);
+  font-family: "Blackadder ITC", serif;
+}
+fancy-box2 {
+  width: auto;
+  height: auto;
+  border-style: solid;
+  border-color:black;
+  border-width: 1px;
+  border-radius: 50px;
+  background-color: black;
+  color:white;
+  padding: 0;
+  margin: 0;
+  box-shadow: 0 0 5px rgb(128, 128, 128);
+  font-family: "Blackadder ITC",serif;
+  position: fixed;
+}
+fancy-box3 {
+  width:auto;
+  height:auto;
+  border-style: groove;
+  border-color: black;
+  box-shadow: rgb(128, 128, 128);
+  border-width: 1px;
+  border-radius: 50px;
+  background-color:black;
+  color: white;
+  margin: 0;
+  padding: 10px;
+  position: absolute;
+  font-family: monospace;
+}
+h2 {font-family: monospace; text-align:center;}
+a {color: white; text-decoration: none;}
+label {font-family: monospace; font-size: x-large;}
+select {font-family: monospace; font-size:large;}
+
+

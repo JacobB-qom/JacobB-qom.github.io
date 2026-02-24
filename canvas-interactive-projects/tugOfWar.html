@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>tug of war</title>
+    <script>
+        let progress;
+        let pull;
+        let message;
+        let timer = null;
+        function start(){
+            console.log("start()");
+            progress = document.getElementById("progress");
+            message = document.getElementById("message");
+            pull = document.getElementById("user_pull");
+            pull.addEventListener("click", increase, false);
+            timer = window.setInterval(decrease, 700);
+        }
+        function decrease() {
+            console.log("decrease")
+            console.log(progress.getAttribute("value"));
+            progress.setAttribute("value", parseInt(progress.getAttribute("value")) - 200);
+            if (parseInt(progress.getAttribute("value")) <= 0){
+                message.innerHTML = "YOU LOSE, BUT DONT GIVE UP, KEEP PULLING";
+            }
+            // [FIXED by Claude] Chained comparison `0 < x < 1000` doesn't work in JS —
+            // it evaluates as `(0 < x) < 1000` which is always true (boolean < 1000).
+            // Fixed to use `&&` for proper range check.
+            else if (parseInt(progress.getAttribute("value")) > 0 && parseInt(progress.getAttribute("value")) < 1000){
+                message.innerHTML = "ITS ANYONE'S GAME";
+            }
+
+        }
+        function increase() {
+            console.log("increase()");
+            progress.setAttribute("value", parseInt(progress.getAttribute("value")) + 50);
+            if (parseInt(progress.getAttribute("value")) >= 1000) {
+                message.innerHTML = "YOU WIN. LET GO IF YOU WANT A REMATCH";
+            }
+            else if (parseInt(progress.getAttribute("value")) > 0 && parseInt(progress.getAttribute("value")) < 1000){
+                message.innerHTML = "ITS ANYONE'S GAME";
+            }
+        }
+        window.addEventListener("load", start);
+    </script>
+</head>
+<body style="text-align:center;">
+<p>
+    <label><h1>TUG OF WAR</h1><br>
+        <meter min="0" max="1000" low="499" optimum ="501" value="500" id="progress"></meter>
+    </label>
+</p>
+<p>
+    <label>
+        <input type="button" value="PULL" id="user_pull">
+    </label>
+</p>
+<h1 id="message">ITS ANYONE'S GAME</h1>
+</body>
+</html>

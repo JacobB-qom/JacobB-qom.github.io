@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>improved teleporting image</title>
+    <script>
+        let node;
+        let timer = null;
+        function start(){
+            node = document.createElement("img");
+            node.className = "pic";
+            node.setAttribute("src", "https://www.allaboutbirds.org/news/wp-content/uploads/2024/09/TOC-banner-Autumn24-Ruby-crowned_Kinglet-Christopher_T-ML609692481.jpg");
+            node.setAttribute("class", "picture");
+            document.body.appendChild(node);
+            timer = window.setInterval(tick, 1000);
+        }
+        function tick(){
+            console.log("tick()");
+            let x = parseInt(Math.random() * window.innerWidth);
+            let y = parseInt(Math.random() * window.innerHeight);
+            let translate = "translate3d("+ x + "px, " + y + "px, 0px)";
+            node.style.transform = translate;
+        }
+        window.addEventListener("load", start);
+    </script>
+    <style>
+        .picture {
+            width:75px;
+            height:75px;
+            border-style:solid;
+            border-width:1px;
+            border-color:black;
+            border-radius:50px;
+            text-align:center;
+            position:absolute;
+        }
+    </style>
+</head>
+<body>
+</body>
+</html>
