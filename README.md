@@ -54,17 +54,6 @@ A curated collection of projects completed during my undergraduate studies, span
 
 ---
 
-## Collaborative / Team Projects
-
-> The following were group projects. Not for use as standalone portfolio repos — included here for reference.
-
-| Project | Description | Role |
-|---------|-------------|------|
-| [Minishell](./minishell) | Custom Unix shell in C with piping, I/O redirection, built-in commands, and command history | Team project |
-| [NASA APOD Explorer](./nasa-apod-explorer) | Flask web app integrating the NASA Astronomy Picture of the Day API with a gallery feature | Team project |
-
----
-
 ## Technical Skills
 
 **Languages:** Python, C, JavaScript, Java, C#, C++, SQL, Bash, HTML/CSS, PHP
