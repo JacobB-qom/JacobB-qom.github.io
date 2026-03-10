@@ -43,8 +43,9 @@ obj/
 *.swo
 Thumbs.db
 
-# Minishell (team project with nested git)
+# Team projects — excluded from portfolio
 minishell/
+nasa-apod-explorer/
 
 # Claude internal files
 .claude/
